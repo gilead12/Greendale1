@@ -1,0 +1,155 @@
+export default class InputComponent {
+  readonly cursorKeys: Phaser.Types.Input.Keyboard.CursorKeys;
+  readonly inventoryKey: Phaser.Input.Keyboard.Key;
+  readonly actionKey: Phaser.Input.Keyboard.Key;
+  readonly enterKey: Phaser.Input.Keyboard.Key;
+  // WASD keys
+  readonly wKey: Phaser.Input.Keyboard.Key;
+  readonly aKey: Phaser.Input.Keyboard.Key;
+  readonly sKey: Phaser.Input.Keyboard.Key;
+  readonly dKey: Phaser.Input.Keyboard.Key;
+  // Hotbar keys (1-5)
+  readonly hotbarKeys: Phaser.Input.Keyboard.Key[];
+  // Item use key
+  readonly itemUseKey: Phaser.Input.Keyboard.Key;
+  // Emergency input clear key
+  readonly escapeKey: Phaser.Input.Keyboard.Key;
+  // Navigation keys
+  readonly marketplaceKey: Phaser.Input.Keyboard.Key;
+  readonly recipesKey: Phaser.Input.Keyboard.Key;
+  readonly leaderboardKey: Phaser.Input.Keyboard.Key;
+
+  constructor(keyboardPlugin: Phaser.Input.Keyboard.KeyboardPlugin) {
+    this.cursorKeys = keyboardPlugin.createCursorKeys();
+    this.inventoryKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.E);
+    this.actionKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.F);
+    this.enterKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.ENTER);
+    // Add WASD keys
+    this.wKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.W);
+    this.aKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.A);
+    this.sKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.S);
+    this.dKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.D);
+
+    // Add hotbar keys (1-5)
+    this.hotbarKeys = [];
+    for (let i = 0; i < 5; i++) {
+      this.hotbarKeys.push(keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.ONE + i));
+    }
+
+    // Add item use key (Q)
+    this.itemUseKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.Q);
+
+    // Add escape key for emergency input clearing
+    this.escapeKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.ESC);
+
+    // Add marketplace key (M)
+    this.marketplaceKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.M);
+
+    // Add recipes key (R)
+    this.recipesKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.R);
+
+    // Add leaderboard key (L)
+    this.leaderboardKey = keyboardPlugin.addKey(Phaser.Input.Keyboard.KeyCodes.L);
+
+    // E = B, Inventory
+    // F = A, Talk, Run, Lift, Push/Pull
+    // 1-5 = Hotbar selection
+    // Q = Item use
+    // ESC = Emergency input clear
+    // M = Marketplace
+    // R = Recipes
+    // L = Leaderboard
+  }
+
+  get isUpDown(): boolean {
+    return this.cursorKeys.up.isDown || this.wKey.isDown;
+  }
+
+  get isUpJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.cursorKeys.up) || Phaser.Input.Keyboard.JustDown(this.wKey);
+  }
+
+  get isDownDown(): boolean {
+    return this.cursorKeys.down.isDown || this.sKey.isDown;
+  }
+
+  get isDownJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.cursorKeys.down) || Phaser.Input.Keyboard.JustDown(this.sKey);
+  }
+
+  get isLeftDown(): boolean {
+    return this.cursorKeys.left.isDown || this.aKey.isDown;
+  }
+
+  get isRightDown(): boolean {
+    return this.cursorKeys.right.isDown || this.dKey.isDown;
+  }
+
+  get isActionKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.actionKey);
+  }
+
+  get isInventoryKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.inventoryKey);
+  }
+
+  get isSelectKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.cursorKeys.shift);
+  }
+
+  get isEnterKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.enterKey);
+  }
+
+  /**
+   * Checks if a specific hotbar key was just pressed
+   * @param index Index of the hotbar key (0-4)
+   * @returns Whether the key was just pressed
+   */
+  isHotbarKeyJustDown(index: number): boolean {
+    if (index >= 0 && index < this.hotbarKeys.length) {
+      return Phaser.Input.Keyboard.JustDown(this.hotbarKeys[index]);
+    }
+    return false;
+  }
+
+  /**
+   * Checks if the item use key was just pressed
+   * @returns Whether the key was just pressed
+   */
+  get isItemUseKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.itemUseKey);
+  }
+
+  /**
+   * Checks if the escape key was just pressed (for emergency input clearing)
+   * @returns Whether the key was just pressed
+   */
+  get isEscapeKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.escapeKey);
+  }
+
+  /**
+   * Checks if the marketplace key was just pressed
+   * @returns Whether the key was just pressed
+   */
+  get isMarketplaceKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.marketplaceKey);
+  }
+
+  /**
+   * Checks if the recipes key was just pressed
+   * @returns Whether the key was just pressed
+   */
+  get isRecipesKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.recipesKey);
+  }
+
+  /**
+   * Checks if the leaderboard key was just pressed
+   * @returns Whether the key was just pressed
+   */
+  get isLeaderboardKeyJustDown(): boolean {
+    return Phaser.Input.Keyboard.JustDown(this.leaderboardKey);
+  }
+}
